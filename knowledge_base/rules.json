@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0.0",
+  "rule_engine_note": "Les conditions sont des expressions documentaires. Le moteur actuel n'interprète pas encore automatiquement ce fichier : prévoir un évaluateur de règles et des tests avant activation.",
+  "rules": [
+    {
+      "id": "DET-LIQ-001",
+      "name": "Liquidité générale sous 1",
+      "category": "LIQUIDITE",
+      "severity": "high",
+      "condition": "CURRENT_RATIO is not null AND CURRENT_RATIO < 1.0",
+      "evidence_fields": [
+        "current_assets",
+        "current_liabilities",
+        "CURRENT_RATIO"
+      ],
+      "interpretation": "Signal de tension potentielle : l'actif circulant est inférieur aux dettes à court terme.",
+      "recommendations": [
+        "Construire une prévision de trésorerie glissante à 13 semaines.",
+        "Analyser la balance âgée clients et les stocks à rotation lente.",
+        "Cartographier les échéances fournisseurs, fiscales, sociales et bancaires."
+      ],
+      "threshold": {
+        "operator": "<",
+        "value": 1.0,
+        "status": "indicative",
+        "rationale": "Repère analytique général, non universel."
+      },
+      "false_positive_checks": [
+        "Vérifier la saisonnalité et la date de clôture.",
+        "Vérifier si les dettes sont renouvelables ou si des lignes confirmées existent.",
+        "Examiner la liquidité réelle des stocks et créances."
+      ]
+    },
+    {
+      "id": "DET-CASH-001",
+      "name": "Couverture immédiate faible",
+      "category": "TRESORERIE",
+      "severity": "medium",
+      "condition": "CASH_RATIO is not null AND CASH_RATIO < 0.20",
+      "evidence_fields": [
+        "cash",
+        "current_liabilities",
+        "CASH_RATIO"
+      ],
+      "interpretation": "La trésorerie disponible représente moins de 20 % des dettes à court terme retenues.",
+      "recommendations": [
+        "Construire une prévision de trésorerie glissante à 13 semaines.",
+        "Accélérer le recouvrement et traiter les litiges clients.",
+        "Négocier les échéanciers avant incident de paiement."
+      ],
+      "threshold": {
+        "operator": "<",
+        "value": 0.2,
+        "status": "indicative",
+        "rationale": "Dépend du cycle d'encaissement et du modèle d'affaires."
+      },
+      "false_positive_checks": [
+        "Examiner les flux entrants immédiatement attendus.",
+        "Vérifier les facilités de caisse confirmées et non tirées."
+      ]
+    },
+    {
+      "id": "DET-PROFIT-001",
+      "name": "Résultat net négatif",
+      "category": "RENTABILITE",
+      "severity": "high",
+      "condition": "NET_MARGIN is not null AND NET_MARGIN < 0",
+      "evidence_fields": [
+        "net_income",
+        "revenue",
+        "NET_MARGIN"
+      ],
+      "interpretation": "La période présente une perte nette ; distinguer causes opérationnelles, financières, fiscales et exceptionnelles.",
+      "recommendations": [
+        "Construire un pont entre résultat opérationnel et résultat net.",
+        "Analyser les marges par produit, client et canal.",
+        "Chiffrer un plan de retour à l'équilibre avec responsables et échéances."
+      ],
+      "threshold": {
+        "operator": "<",
+        "value": 0,
+        "status": "accounting_sign",
+        "rationale": "Le signe négatif traduit une perte, sous réserve de données fiables."
+      },
+      "false_positive_checks": [
+        "Vérifier les charges exceptionnelles et écritures de clôture.",
+        "Comparer à plusieurs périodes."
+      ]
+    },
+    {
+      "id": "DET-OPER-001",
+      "name": "Résultat opérationnel négatif",
+      "category": "PERFORMANCE",
+      "severity": "high",
+      "condition": "OPERATING_MARGIN is not null AND OPERATING_MARGIN < 0",
+      "evidence_fields": [
+        "operating_income",
+        "revenue",
+        "OPERATING_MARGIN"
+      ],
+      "interpretation": "L'exploitation ne couvre pas les charges opérationnelles sur la période.",
+      "recommendations": [
+        "Séparer coûts variables, fixes et semi-variables.",
+        "Analyser les prix, volumes, mix et productivité.",
+        "Élaborer un plan d'amélioration opérationnelle chiffré."
+      ],
+      "threshold": {
+        "operator": "<",
+        "value": 0,
+        "status": "accounting_sign",
+        "rationale": "Signe négatif, après vérification de la définition du résultat."
+      },
+      "false_positive_checks": [
+        "Identifier les coûts de lancement, restructuration ou éléments non récurrents."
+      ]
+    },
+    {
+      "id": "DET-SOLV-001",
+      "name": "Autonomie financière faible",
+      "category": "SOLVABILITE",
+      "severity": "medium",
+      "condition": "EQUITY_RATIO is not null AND EQUITY_RATIO < 10",
+      "evidence_fields": [
+        "equity",
+        "total_assets",
+        "EQUITY_RATIO"
+      ],
+      "interpretation": "Les capitaux propres représentent moins de 10 % du total actif ; la résilience aux pertes peut être limitée.",
+      "recommendations": [
+        "Analyser les causes d'érosion des capitaux propres.",
+        "Comparer recapitalisation, réduction du besoin de financement et restructuration de dette.",
+        "Établir des scénarios de solvabilité."
+      ],
+      "threshold": {
+        "operator": "<",
+        "value": 10,
+        "unit": "%",
+        "status": "indicative",
+        "rationale": "Seuil générique à calibrer par secteur et taille."
+      },
+      "false_positive_checks": [
+        "Traiter séparément les capitaux propres négatifs.",
+        "Comparer au secteur et à l'intensité capitalistique."
+      ]
+    },
+    {
+      "id": "DET-DEBT-001",
+      "name": "Dette financière élevée relativement aux fonds propres",
+      "category": "ENDETTEMENT",
+      "severity": "medium",
+      "condition": "GEARING is not null AND GEARING > 2",
+      "evidence_fields": [
+        "financial_debt",
+        "equity",
+        "GEARING"
+      ],
+      "interpretation": "Le levier financier est important relativement aux capitaux propres ; la capacité de service de la dette doit être étudiée.",
+      "recommendations": [
+        "Construire un échéancier détaillé de dette.",
+        "Calculer dette nette/EBITDA et DSCR si les données sont disponibles.",
+        "Comparer refinancement, apport en capital et désendettement."
+      ],
+      "threshold": {
+        "operator": ">",
+        "value": 2,
+        "status": "indicative",
+        "rationale": "Ratio très dépendant du secteur et du niveau de fonds propres."
+      },
+      "false_positive_checks": [
+        "Si capitaux propres nuls ou négatifs, ne pas interpréter le ratio standard.",
+        "Examiner les garanties, covenants et maturités."
+      ]
+    },
+    {
+      "id": "DET-REV-001",
+      "name": "Baisse du chiffre d'affaires",
+      "category": "COMMERCIAL",
+      "severity": "medium",
+      "condition": "revenue is not null AND revenue_previous > 0 AND revenue < revenue_previous",
+      "evidence_fields": [
+        "revenue",
+        "revenue_previous",
+        "REV_GROWTH"
+      ],
+      "interpretation": "Le chiffre d'affaires recule par rapport à la période comparable.",
+      "recommendations": [
+        "Décomposer l'évolution prix/volume/mix.",
+        "Identifier pertes de clients, produits ou canaux.",
+        "Définir un plan commercial avec indicateurs avancés."
+      ],
+      "threshold": {
+        "operator": "<",
+        "value": "previous_period",
+        "status": "comparative",
+        "rationale": "Comparer des périodes homogènes."
+      },
+      "false_positive_checks": [
+        "Neutraliser acquisitions, cessions, saisonnalité et changements de périmètre."
+      ]
+    },
+    {
+      "id": "DET-COVER-001",
+      "name": "Intérêts non couverts par le résultat d'exploitation",
+      "category": "ENDETTEMENT",
+      "severity": "high",
+      "condition": "INTEREST_COVER is not null AND INTEREST_COVER < 1.0",
+      "interpretation": "Le résultat d'exploitation est inférieur aux charges d'intérêts : l'activité ne suffit pas à les payer sur la période.",
+      "recommendations": [
+        "Établir l'échéancier de la dette et la trésorerie mois par mois sur la première année.",
+        "Négocier un différé ou un rééchelonnement avant la signature ou avant l'incident.",
+        "Revoir le montant emprunté et les charges d'exploitation."
+      ],
+      "evidence_fields": [
+        "operating_income",
+        "interest_expense",
+        "INTEREST_COVER"
+      ]
+    },
+    {
+      "id": "DET-DATA-001",
+      "name": "Donnée essentielle manquante",
+      "category": "QUALITE_DONNEES",
+      "severity": "information",
+      "condition": "required_field is null",
+      "evidence_fields": [
+        "missing_field"
+      ],
+      "interpretation": "Le moteur ne dispose pas des éléments nécessaires pour conclure sur ce domaine.",
+      "recommendations": [
+        "Compléter depuis un état financier source et conserver la référence de page ou cellule.",
+        "Marquer la donnée comme estimée si elle ne provient pas d'une source comptable."
+      ],
+      "threshold": {
+        "status": "completeness",
+        "rationale": "Une absence de donnée n'est pas une défaillance financière."
+      },
+      "false_positive_checks": [
+        "Ne pas transformer une donnée absente en zéro."
+      ]
+    }
+  ]
+}

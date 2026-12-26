@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "action_plans": [
+    {
+      "id": "ACT-CASH-13W",
+      "trigger_categories": [
+        "TRESORERIE",
+        "LIQUIDITE"
+      ],
+      "title": "Plan de trésorerie glissant à 13 semaines",
+      "objective": "Anticiper les creux de trésorerie et les risques de paiement.",
+      "steps": [
+        "Lister les soldes bancaires réellement disponibles.",
+        "Prévoir encaissements par client et date probable.",
+        "Prévoir décaissements par échéance et nature.",
+        "Mettre à jour chaque semaine les écarts réel/prévisionnel.",
+        "Déclencher des actions avant franchissement du seuil minimum."
+      ],
+      "owner": "Direction financière / dirigeant",
+      "kpi": "Trésorerie minimale hebdomadaire et écart prévision/réel",
+      "horizon": "immédiat à 2 semaines"
+    },
+    {
+      "id": "ACT-WCR",
+      "trigger_categories": [
+        "CYCLE_EXPLOITATION",
+        "LIQUIDITE"
+      ],
+      "title": "Réduction du besoin en fonds de roulement",
+      "objective": "Réduire le cash immobilisé dans le cycle d'exploitation.",
+      "steps": [
+        "Analyser la balance âgée clients et les retards.",
+        "Réduire les litiges et accélérer la facturation.",
+        "Segmenter les stocks par rotation et obsolescence.",
+        "Négocier des délais fournisseurs soutenables et conformes aux règles applicables.",
+        "Suivre DSO, DIO et DPO."
+      ],
+      "owner": "Finance, ventes, achats et opérations",
+      "kpi": "BFR, DSO, DIO, DPO",
+      "horizon": "30 à 90 jours"
+    },
+    {
+      "id": "ACT-MARGIN",
+      "trigger_categories": [
+        "RENTABILITE",
+        "PERFORMANCE"
+      ],
+      "title": "Plan de restauration des marges",
+      "objective": "Identifier les leviers de marge et rétablir une rentabilité durable.",
+      "steps": [
+        "Construire une analyse marge par produit, client et canal.",
+        "Séparer effets prix, volume, mix et coûts.",
+        "Identifier les coûts non récurrents et les coûts structurels.",
+        "Chiffrer les mesures avec responsables et gains attendus.",
+        "Suivre la marge réalisée mensuellement."
+      ],
+      "owner": "Direction générale et contrôle de gestion",
+      "kpi": "Marge brute et marge opérationnelle",
+      "horizon": "30 à 90 jours"
+    },
+    {
+      "id": "ACT-DEBT",
+      "trigger_categories": [
+        "ENDETTEMENT",
+        "SOLVABILITE"
+      ],
+      "title": "Diagnostic de capacité de remboursement",
+      "objective": "Vérifier que les flux de trésorerie peuvent servir la dette.",
+      "steps": [
+        "Recenser principal, intérêts, maturités, garanties et covenants.",
+        "Construire un échéancier de dette complet.",
+        "Estimer les flux de trésorerie disponibles pour le service de la dette.",
+        "Calculer DSCR lorsque les données nécessaires sont fiables.",
+        "Tester un scénario central et un scénario dégradé."
+      ],
+      "owner": "Direction financière / conseil financier",
+      "kpi": "DSCR, dette nette/EBITDA, échéances à 12 mois",
+      "horizon": "2 à 6 semaines"
+    }
+  ]
+}

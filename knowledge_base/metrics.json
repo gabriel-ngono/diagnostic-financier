@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Catalogue des indicateurs FDE. Formules documentaires ; les implémentations doivent respecter les prérequis et les avertissements.",
+  "metrics": [
+    {
+      "id": "REV_GROWTH",
+      "label": "Croissance du chiffre d'affaires",
+      "category": "performance_commerciale",
+      "unit": "%",
+      "formula": "(revenue / revenue_previous - 1) * 100",
+      "inputs": [
+        "revenue",
+        "revenue_previous"
+      ],
+      "direction": "higher_is_usually_better",
+      "interpretation": {
+        "positive": "Le chiffre d'affaires progresse. Vérifier si la hausse vient des volumes, des prix ou d'un effet exceptionnel.",
+        "zero": "Le chiffre d'affaires est stable.",
+        "negative": "Le chiffre d'affaires recule. Identifier les segments, clients ou produits responsables."
+      },
+      "cautions": [
+        "Comparer des périodes de même durée et de même périmètre.",
+        "Neutraliser les acquisitions, cessions, changements de méthode et effets de change si nécessaire."
+      ]
+    },
+    {
+      "id": "GROSS_MARGIN",
+      "label": "Marge brute",
+      "category": "rentabilite",
+      "unit": "%",
+      "formula": "gross_profit / revenue * 100",
+      "inputs": [
+        "gross_profit",
+        "revenue"
+      ],
+      "direction": "context_dependent",
+      "interpretation": {
+        "high": "Une marge élevée peut refléter un bon pouvoir de prix ou une structure de coûts directs favorable.",
+        "low": "Une marge faible peut signaler une pression sur les prix, des coûts d'achat élevés ou un mix défavorable."
+      },
+      "cautions": [
+        "Définir précisément les coûts inclus dans le coût des ventes.",
+        "Comparer au secteur et au modèle économique."
+      ]
+    },
+    {
+      "id": "OPERATING_MARGIN",
+      "label": "Marge opérationnelle",
+      "category": "rentabilite",
+      "unit": "%",
+      "formula": "operating_income / revenue * 100",
+      "inputs": [
+        "operating_income",
+        "revenue"
+      ],
+      "direction": "higher_is_usually_better",
+      "interpretation": {
+        "positive": "L'exploitation génère un résultat positif avant éléments financiers et impôts selon la définition retenue.",
+        "negative": "L'activité opérationnelle ne couvre pas les charges opérationnelles."
+      },
+      "cautions": [
+        "Vérifier la définition du résultat opérationnel dans le référentiel utilisé.",
+        "Repérer les éléments non récurrents."
+      ]
+    },
+    {
+      "id": "NET_MARGIN",
+      "label": "Marge nette",
+      "category": "rentabilite",
+      "unit": "%",
+      "formula": "net_income / revenue * 100",
+      "inputs": [
+        "net_income",
+        "revenue"
+      ],
+      "direction": "higher_is_usually_better",
+      "interpretation": {
+        "positive": "Une part du chiffre d'affaires est convertie en bénéfice net.",
+        "negative": "La période se termine par une perte nette."
+      },
+      "cautions": [
+        "Analyser les éléments financiers, fiscaux et exceptionnels.",
+        "Une marge positive ponctuelle ne prouve pas une rentabilité durable."
+      ]
+    },
+    {
+      "id": "CURRENT_RATIO",
+      "label": "Liquidité générale",
+      "category": "liquidite",
+      "unit": "x",
+      "formula": "current_assets / current_liabilities",
+      "inputs": [
+        "current_assets",
+        "current_liabilities"
+      ],
+      "direction": "context_dependent",
+      "interpretation": {
+        "below_1": "L'actif circulant est inférieur aux dettes à court terme : tension potentielle, à confirmer par les échéances et la liquidité réelle.",
+        "around_1": "Couverture comptable proche de l'équilibre, sans garantir la capacité de paiement.",
+        "above_1": "Couverture comptable supérieure à 1 ; vérifier la qualité des stocks et créances."
+      },
+      "cautions": [
+        "Les stocks peuvent être peu liquides ou dépréciés.",
+        "Le ratio est une photographie à la clôture."
+      ]
+    },
+    {
+      "id": "QUICK_RATIO",
+      "label": "Liquidité réduite",
+      "category": "liquidite",
+      "unit": "x",
+      "formula": "(current_assets - inventory) / current_liabilities",
+      "inputs": [
+        "current_assets",
+        "inventory",
+        "current_liabilities"
+      ],
+      "direction": "context_dependent",
+      "interpretation": {
+        "low": "La couverture des dettes à court terme hors stocks est limitée.",
+        "high": "Les actifs circulants hors stocks couvrent mieux les dettes à court terme."
+      },
+      "cautions": [
+        "Ne pas remplacer une donnée de stock absente par zéro sans signaler l'hypothèse.",
+        "Vérifier la recouvrabilité des créances."
+      ]
+    },
+    {
+      "id": "CASH_RATIO",
+      "label": "Liquidité immédiate",
+      "category": "tresorerie",
+      "unit": "x",
+      "formula": "cash / current_liabilities",
+      "inputs": [
+        "cash",
+        "current_liabilities"
+      ],
+      "direction": "context_dependent",
+      "interpretation": {
+        "low": "La trésorerie disponible couvre une faible part des dettes à court terme.",
+        "high": "La trésorerie couvre une part plus importante des dettes à court terme."
+      },
+      "cautions": [
+        "Définir la trésorerie disponible et exclure les fonds bloqués si pertinent.",
+        "Un ratio bas n'est pas automatiquement une difficulté si les flux entrants sont prévisibles."
+      ]
+    },
+    {
+      "id": "EQUITY_RATIO",
+      "label": "Autonomie financière",
+      "category": "solvabilite",
+      "unit": "%",
+      "formula": "equity / total_assets * 100",
+      "inputs": [
+        "equity",
+        "total_assets"
+      ],
+      "direction": "context_dependent",
+      "interpretation": {
+        "low": "La part des actifs financée par les capitaux propres est limitée.",
+        "high": "La structure comporte une part plus importante de financement par fonds propres."
+      },
+      "cautions": [
+        "Capitaux propres négatifs : situation à traiter séparément, ratio non interprétable comme un simple pourcentage.",
+        "Comparer au secteur, à l'âge et au modèle de l'entreprise."
+      ]
+    },
+    {
+      "id": "GEARING",
+      "label": "Dette financière / capitaux propres",
+      "category": "endettement",
+      "unit": "x",
+      "formula": "financial_debt / abs(equity)",
+      "inputs": [
+        "financial_debt",
+        "equity"
+      ],
+      "direction": "context_dependent",
+      "interpretation": {
+        "low": "Les dettes financières restent proportionnées aux fonds propres. Vérifier tout de même que les échéances peuvent être payées.",
+        "high": "L'endettement financier est élevé relativement aux fonds propres ; examiner les échéances et la capacité de remboursement."
+      },
+      "cautions": [
+        "Si les capitaux propres sont nuls ou négatifs, signaler un cas particulier plutôt que conclure avec un ratio standard.",
+        "Distinguer dette financière brute et nette."
+      ]
+    },
+    {
+      "id": "ROE",
+      "label": "Rentabilité des capitaux propres (ROE)",
+      "category": "rentabilite",
+      "unit": "%",
+      "formula": "net_income / average_equity * 100",
+      "inputs": [
+        "net_income",
+        "average_equity"
+      ],
+      "direction": "context_dependent",
+      "interpretation": {
+        "positive": "Les capitaux propres moyens génèrent un résultat net positif.",
+        "negative": "Les capitaux propres moyens supportent une perte sur la période."
+      },
+      "cautions": [
+        "Privilégier les capitaux propres moyens début/fin de période.",
+        "Un ROE très élevé peut provenir de fonds propres très faibles."
+      ]
+    },
+    {
+      "id": "ROA",
+      "label": "Rentabilité des actifs (ROA)",
+      "category": "rentabilite",
+      "unit": "%",
+      "formula": "net_income / average_total_assets * 100",
+      "inputs": [
+        "net_income",
+        "average_total_assets"
+      ],
+      "direction": "context_dependent",
+      "interpretation": {
+        "positive": "Les actifs génèrent un résultat net positif selon cette mesure.",
+        "negative": "Les actifs ne génèrent pas de résultat net positif sur la période."
+      },
+      "cautions": [
+        "Privilégier les actifs moyens.",
+        "Comparer des entreprises ayant des intensités capitalistiques similaires."
+      ]
+    },
+    {
+      "id": "INTEREST_COVER",
+      "label": "Couverture des intérêts",
+      "category": "endettement",
+      "unit": "x",
+      "formula": "operating_income / interest_expense",
+      "inputs": [
+        "operating_income",
+        "interest_expense"
+      ],
+      "direction": "higher_is_usually_better",
+      "interpretation": {
+        "below_1": "Le résultat opérationnel ne couvre pas les charges d'intérêts selon cette approximation.",
+        "above_1": "Le résultat opérationnel couvre les intérêts comptabilisés, sans démontrer à lui seul la capacité de remboursement du principal."
+      },
+      "cautions": [
+        "Un EBIT négatif ou des intérêts nuls exigent un traitement spécifique.",
+        "Utiliser EBITDA/charges financières seulement si cette convention est explicitement documentée."
+      ]
+    },
+    {
+      "id": "NWC",
+      "label": "Fonds de roulement net global (FRNG)",
+      "category": "structure_financiere",
+      "unit": "montant",
+      "formula": "stable_resources - fixed_assets",
+      "inputs": [
+        "stable_resources",
+        "fixed_assets"
+      ],
+      "direction": "context_dependent",
+      "interpretation": {
+        "positive": "Les ressources stables excèdent les emplois stables.",
+        "negative": "Une partie des emplois stables semble financée par des ressources à court terme."
+      },
+      "cautions": [
+        "Respecter le classement bilan fonctionnel.",
+        "Préciser le référentiel et les retraitements."
+      ]
+    },
+    {
+      "id": "WCR",
+      "label": "Besoin en fonds de roulement (BFR) simplifié",
+      "category": "cycle_exploitation",
+      "unit": "montant",
+      "formula": "inventory + receivables - payables",
+      "inputs": [
+        "inventory",
+        "receivables",
+        "payables"
+      ],
+      "direction": "context_dependent",
+      "interpretation": {
+        "positive": "Le cycle d'exploitation consomme du financement.",
+        "negative": "Le cycle d'exploitation procure une ressource de financement."
+      },
+      "cautions": [
+        "Le BFR complet inclut d'autres postes d'exploitation et hors exploitation selon le périmètre.",
+        "Ne pas assimiler automatiquement BFR négatif à une anomalie."
+      ]
+    },
+    {
+      "id": "NET_CASH_SIMPLIFIED",
+      "label": "Trésorerie nette simplifiée",
+      "category": "tresorerie",
+      "unit": "montant",
+      "formula": "cash - short_term_financial_debt",
+      "inputs": [
+        "cash",
+        "short_term_financial_debt"
+      ],
+      "direction": "context_dependent",
+      "interpretation": {
+        "positive": "La trésorerie excède les dettes financières à court terme retenues.",
+        "negative": "Les dettes financières à court terme excèdent la trésorerie retenue."
+      },
+      "cautions": [
+        "Ce calcul n'est pas la trésorerie nette comptable complète.",
+        "Préciser les équivalents de trésorerie, concours bancaires et dettes retenues."
+      ]
+    }
+  ]
+}

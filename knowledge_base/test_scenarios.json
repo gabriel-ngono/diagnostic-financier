@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0.0",
+  "notice": "Jeux entièrement fictifs, destinés aux tests de non-régression. Les résultats attendus portent sur les identifiants de règles financières.",
+  "scenarios": [
+    {
+      "id": "CASE-HEALTHY-001",
+      "name": "PME fictive — situation globalement saine",
+      "values": {
+        "revenue": 1000000,
+        "revenue_previous": 950000,
+        "gross_profit": 400000,
+        "operating_income": 100000,
+        "net_income": 70000,
+        "total_assets": 500000,
+        "equity": 250000,
+        "financial_debt": 100000,
+        "current_assets": 200000,
+        "inventory": 50000,
+        "current_liabilities": 100000,
+        "cash": 40000,
+        "receivables": 80000,
+        "payables": 60000,
+        "interest_expense": 10000,
+        "stable_resources": 400000,
+        "fixed_assets": 300000,
+        "short_term_financial_debt": 20000,
+        "average_equity": 240000,
+        "average_total_assets": 480000
+      },
+      "expected_rules": []
+    },
+    {
+      "id": "CASE-LIQUIDITY-001",
+      "name": "PME fictive — tension de liquidité",
+      "values": {
+        "revenue": 1000000,
+        "revenue_previous": 950000,
+        "gross_profit": 400000,
+        "operating_income": 100000,
+        "net_income": 70000,
+        "total_assets": 500000,
+        "equity": 250000,
+        "financial_debt": 100000,
+        "current_assets": 70000,
+        "inventory": 50000,
+        "current_liabilities": 120000,
+        "cash": 10000,
+        "receivables": 80000,
+        "payables": 60000,
+        "interest_expense": 10000,
+        "stable_resources": 400000,
+        "fixed_assets": 300000,
+        "short_term_financial_debt": 20000,
+        "average_equity": 240000,
+        "average_total_assets": 480000
+      },
+      "expected_rules": [
+        "DET-LIQ-001",
+        "DET-CASH-001"
+      ]
+    },
+    {
+      "id": "CASE-LOSS-001",
+      "name": "PME fictive — pertes et baisse d'activité",
+      "values": {
+        "revenue": 800000,
+        "revenue_previous": 1000000,
+        "gross_profit": 400000,
+        "operating_income": -30000,
+        "net_income": -50000,
+        "total_assets": 500000,
+        "equity": 250000,
+        "financial_debt": 100000,
+        "current_assets": 200000,
+        "inventory": 50000,
+        "current_liabilities": 100000,
+        "cash": 40000,
+        "receivables": 80000,
+        "payables": 60000,
+        "interest_expense": 10000,
+        "stable_resources": 400000,
+        "fixed_assets": 300000,
+        "short_term_financial_debt": 20000,
+        "average_equity": 240000,
+        "average_total_assets": 480000
+      },
+      "expected_rules": [
+        "DET-PROFIT-001",
+        "DET-OPER-001",
+        "DET-REV-001"
+      ]
+    },
+    {
+      "id": "CASE-NEG-EQUITY-001",
+      "name": "PME fictive — capitaux propres négatifs",
+      "values": {
+        "revenue": 1000000,
+        "revenue_previous": 950000,
+        "gross_profit": 400000,
+        "operating_income": 100000,
+        "net_income": 70000,
+        "total_assets": 500000,
+        "equity": -50000,
+        "financial_debt": 250000,
+        "current_assets": 200000,
+        "inventory": 50000,
+        "current_liabilities": 100000,
+        "cash": 40000,
+        "receivables": 80000,
+        "payables": 60000,
+        "interest_expense": 10000,
+        "stable_resources": 400000,
+        "fixed_assets": 300000,
+        "short_term_financial_debt": 20000,
+        "average_equity": -40000,
+        "average_total_assets": 480000
+      },
+      "expected_rules": [
+        "DET-SOLV-001"
+      ]
+    },
+    {
+      "id": "CASE-MISSING-001",
+      "name": "PME fictive — données incomplètes",
+      "values": {
+        "revenue": 500000,
+        "net_income": 20000
+      },
+      "expected_rules": []
+    }
+  ]
+}

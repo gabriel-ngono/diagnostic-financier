@@ -1,0 +1,74 @@
+{
+  "1_boulangerie.docx": {
+    "values": {
+      "revenue": 28000000.0,
+      "net_income": 8000000.0
+    },
+    "errors": [
+      "Total des charges"
+    ]
+  },
+  "2_salon.xlsx": {
+    "values": {
+      "revenue": 7500000.0
+    },
+    "errors": [
+      "Total charges",
+      "33 %"
+    ]
+  },
+  "3_transport.pdf": {
+    "values": {},
+    "errors": [
+      "TOTAL",
+      "Banque",
+      "montant demandé"
+    ]
+  },
+  "4_elevage.csv": {
+    "values": {
+      "revenue": 24000000.0,
+      "operating_income": 11000000.0
+    },
+    "errors": [
+      "Résultat d'exploitation"
+    ]
+  },
+  "5_textile_sans_erreur.docx": {
+    "values": {
+      "revenue": 500000.0,
+      "revenue_previous": 450000.0,
+      "net_income": 60000.0
+    },
+    "errors": []
+  },
+  "6_cybercafe.txt": {
+    "values": {
+      "revenue": 12000000.0,
+      "net_income": 3000000.0
+    },
+    "errors": [
+      "50 clients"
+    ]
+  },
+  "7_restaurant.pdf": {
+    "values": {},
+    "errors": [
+      "Réfrigérateurs"
+    ]
+  },
+  "8_bilan.xlsx": {
+    "values": {
+      "total_assets": 60000000.0,
+      "equity": 25000000.0,
+      "financial_debt": 20000000.0,
+      "inventory": 8000000.0,
+      "receivables": 6000000.0,
+      "cash": 4000000.0,
+      "payables": 13000000.0
+    },
+    "errors": [
+      "Total actif"
+    ]
+  }
+}

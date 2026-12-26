@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "principles": [
+    "Ne jamais interpréter un ratio sans afficher sa formule, ses données d'entrée, sa période et son unité.",
+    "Séparer fait observé, interprétation, hypothèse causale et recommandation.",
+    "Présenter les seuils génériques comme indicatifs et configurables, jamais comme normes universelles.",
+    "Si une entrée est absente, incohérente ou de faible confiance, afficher 'non calculable' ou 'à confirmer' plutôt qu'un chiffre trompeur.",
+    "Comparer dans le temps, au budget et au secteur uniquement lorsque les périmètres sont comparables."
+  ],
+  "status_labels": {
+    "healthy": "plutôt favorable, à confirmer par le contexte",
+    "watch": "point de vigilance",
+    "alert": "signal défavorable nécessitant analyse",
+    "critical": "signal potentiellement urgent nécessitant vérification rapide",
+    "not_assessable": "données insuffisantes ou non comparables"
+  },
+  "required_output_per_finding": [
+    "constat factuel",
+    "valeur mesurée et formule",
+    "seuil ou comparaison utilisée",
+    "source et emplacement dans le document",
+    "niveau de confiance",
+    "limites et explications alternatives",
+    "impact potentiel",
+    "action recommandée",
+    "responsable suggéré",
+    "échéance suggérée",
+    "indicateur de suivi"
+  ]
+}

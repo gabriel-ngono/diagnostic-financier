@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "case_name": "PME fictive — exemple de tension financière",
+  "currency": "EUR",
+  "period": {
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+  },
+  "values": {
+    "revenue": 1200000,
+    "revenue_previous": 1350000,
+    "gross_profit": 420000,
+    "operating_income": -30000,
+    "net_income": -52000,
+    "current_assets": 310000,
+    "current_liabilities": 420000,
+    "inventory": 90000,
+    "cash": 45000,
+    "equity": 80000,
+    "total_assets": 900000,
+    "financial_debt": 210000,
+    "interest_expense": 18000,
+    "stable_resources": 390000,
+    "fixed_assets": 590000,
+    "receivables": 160000,
+    "payables": 125000,
+    "short_term_financial_debt": 70000
+  },
+  "expected_observations": [
+    "Baisse du chiffre d'affaires d'environ 11,1 %",
+    "Marge opérationnelle négative",
+    "Marge nette négative",
+    "Liquidité générale inférieure à 1",
+    "Autonomie financière faible selon le repère indicatif",
+    "FRNG négatif selon les données saisies",
+    "BFR simplifié positif"
+  ],
+  "note": "Données entièrement fictives, destinées aux tests. Les résultats ne constituent pas un conseil financier."
+}

@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0.0",
+  "fields": [
+    {
+      "key": "revenue",
+      "label": "Chiffre d'affaires",
+      "source": "Compte de résultat",
+      "definition": "Montant HT de la période",
+      "quality_checks": "Somme des produits des activités ordinaires selon le référentiel retenu."
+    },
+    {
+      "key": "revenue_previous",
+      "label": "Chiffre d'affaires période précédente",
+      "source": "Compte de résultat comparatif",
+      "definition": "Montant HT période comparable",
+      "quality_checks": "Même durée, périmètre et méthode que revenue."
+    },
+    {
+      "key": "gross_profit",
+      "label": "Marge brute / résultat brut",
+      "source": "Compte de résultat ou calcul dérivé",
+      "definition": "revenue - coût des ventes",
+      "quality_checks": "Définir les coûts directs inclus."
+    },
+    {
+      "key": "operating_income",
+      "label": "Résultat d'exploitation / opérationnel",
+      "source": "Compte de résultat",
+      "definition": "Résultat opérationnel de la période",
+      "quality_checks": "Ne pas confondre avec EBITDA ou résultat courant."
+    },
+    {
+      "key": "net_income",
+      "label": "Résultat net",
+      "source": "Compte de résultat",
+      "definition": "Résultat net après impôts",
+      "quality_checks": "Conserver le signe."
+    },
+    {
+      "key": "current_assets",
+      "label": "Actif circulant",
+      "source": "Bilan",
+      "definition": "Total actif circulant",
+      "quality_checks": "Vérifier le détail et les reclassements."
+    },
+    {
+      "key": "current_liabilities",
+      "label": "Passif exigible à court terme",
+      "source": "Bilan / échéancier",
+      "definition": "Dettes exigibles à moins d'un an",
+      "quality_checks": "Le total comptable peut différer des échéances réelles."
+    },
+    {
+      "key": "inventory",
+      "label": "Stocks nets",
+      "source": "Bilan / annexe",
+      "definition": "Stocks après dépréciations",
+      "quality_checks": "Qualité, rotation et obsolescence à analyser."
+    },
+    {
+      "key": "cash",
+      "label": "Trésorerie et équivalents disponibles",
+      "source": "Bilan / relevé / annexe",
+      "definition": "Trésorerie disponible",
+      "quality_checks": "Exclure les montants indisponibles ou nantis si pertinent."
+    },
+    {
+      "key": "equity",
+      "label": "Capitaux propres",
+      "source": "Bilan",
+      "definition": "Total capitaux propres",
+      "quality_checks": "Identifier les capitaux propres négatifs."
+    },
+    {
+      "key": "total_assets",
+      "label": "Total actif",
+      "source": "Bilan",
+      "definition": "Total actif net",
+      "quality_checks": "Doit être cohérent avec total passif."
+    },
+    {
+      "key": "financial_debt",
+      "label": "Dettes financières",
+      "source": "Bilan / annexe",
+      "definition": "Dette financière brute à la clôture",
+      "quality_checks": "Distinguer court/long terme et dette nette."
+    },
+    {
+      "key": "interest_expense",
+      "label": "Charges d'intérêts",
+      "source": "Compte de résultat / annexe",
+      "definition": "Intérêts de la période",
+      "quality_checks": "Définir les charges incluses."
+    },
+    {
+      "key": "stable_resources",
+      "label": "Ressources stables",
+      "source": "Bilan fonctionnel",
+      "definition": "Capitaux propres + dettes financières stables + autres ressources stables",
+      "quality_checks": "Reclassement documenté requis."
+    },
+    {
+      "key": "fixed_assets",
+      "label": "Emplois stables / immobilisations",
+      "source": "Bilan fonctionnel",
+      "definition": "Actifs immobilisés nets selon périmètre",
+      "quality_checks": "Aligner avec les ressources stables."
+    },
+    {
+      "key": "receivables",
+      "label": "Créances clients nettes",
+      "source": "Bilan / balance âgée",
+      "definition": "Créances clients nettes",
+      "quality_checks": "Examiner retards, litiges et dépréciations."
+    },
+    {
+      "key": "payables",
+      "label": "Dettes fournisseurs",
+      "source": "Bilan / balance âgée",
+      "definition": "Dettes fournisseurs",
+      "quality_checks": "Analyser les retards et échéances."
+    },
+    {
+      "key": "short_term_financial_debt",
+      "label": "Dettes financières à court terme",
+      "source": "Bilan / échéancier",
+      "definition": "Part exigible à moins d'un an",
+      "quality_checks": "Ne pas inclure automatiquement toutes les dettes courantes."
+    },
+    {
+      "key": "average_equity",
+      "label": "Capitaux propres moyens",
+      "source": "Bilans début/fin de période",
+      "definition": "(equity_opening + equity_closing)/2",
+      "quality_checks": "Nécessite deux dates cohérentes."
+    },
+    {
+      "key": "average_total_assets",
+      "label": "Actif total moyen",
+      "source": "Bilans début/fin de période",
+      "definition": "(assets_opening + assets_closing)/2",
+      "quality_checks": "Nécessite deux dates cohérentes."
+    }
+  ],
+  "provenance_required_fields": [
+    "source_document",
+    "page_or_sheet",
+    "cell_or_table_reference",
+    "original_label",
+    "normalized_field",
+    "raw_value",
+    "normalized_value",
+    "unit",
+    "currency",
+    "period_start",
+    "period_end",
+    "extraction_method",
+    "confidence",
+    "human_verified"
+  ]
+}

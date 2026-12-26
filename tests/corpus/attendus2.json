@@ -1,0 +1,88 @@
+{
+  "11_savonnerie.docx": {
+    "values": {
+      "revenue": 9600000.0
+    },
+    "errors": [
+      "Montant total"
+    ]
+  },
+  "12_poulailler.pdf": {
+    "values": {},
+    "errors": [
+      "Abreuvoirs"
+    ]
+  },
+  "13_couture.md": {
+    "values": {
+      "revenue": 9000000.0,
+      "net_income": 1200000.0
+    },
+    "errors": [
+      "Total des ventes"
+    ]
+  },
+  "14_informatique_sans_erreur.xlsx": {
+    "values": {
+      "revenue": 24000000.0,
+      "revenue_previous": 18000000.0,
+      "operating_income": 9000000.0
+    },
+    "errors": []
+  },
+  "15_maraichage.csv": {
+    "values": {
+      "revenue": 6000000.0,
+      "gross_profit": 4000000.0
+    },
+    "errors": [
+      "Marge brute"
+    ]
+  },
+  "16_hotel.txt": {
+    "values": {
+      "revenue": 80000000.0
+    },
+    "errors": [
+      "25 %",
+      "45 000 000"
+    ]
+  },
+  "17_quincaillerie.docx": {
+    "values": {
+      "total_assets": 25000000.0,
+      "equity": 10000000.0,
+      "financial_debt": 8000000.0,
+      "inventory": 9000000.0,
+      "receivables": 3000000.0,
+      "cash": 1000000.0,
+      "payables": 7000000.0
+    },
+    "errors": [
+      "Total passif"
+    ]
+  },
+  "18_jus_sans_erreur.pdf": {
+    "values": {},
+    "errors": []
+  },
+  "19_imprimerie.xlsx": {
+    "values": {
+      "revenue": 30000000.0,
+      "net_income": 4500000.0
+    },
+    "errors": [
+      "Amortissement",
+      "30 %"
+    ]
+  },
+  "20_motos.docx": {
+    "values": {
+      "net_income": 2000000.0
+    },
+    "errors": [
+      "6 500 000",
+      "5 500 000 / 2 000 000"
+    ]
+  }
+}

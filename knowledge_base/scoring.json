@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.1.0",
+  "purpose": "Séparer la gravité du risque de la difficulté de traitement.",
+  "risk_score": {
+    "dimensions": [
+      {
+        "key": "impact",
+        "weight": 0.35
+      },
+      {
+        "key": "probability",
+        "weight": 0.25
+      },
+      {
+        "key": "urgency",
+        "weight": 0.25
+      },
+      {
+        "key": "scope",
+        "weight": 0.15
+      }
+    ],
+    "formula": "impact*0.35 + probability*0.25 + urgency*0.25 + scope*0.15",
+    "range": "0-100",
+    "meaning": "Priorité de risque heuristique, non probabilité de défaut."
+  },
+  "feasibility_score": {
+    "dimensions": [
+      {
+        "key": "cost",
+        "weight": 0.25
+      },
+      {
+        "key": "time",
+        "weight": 0.25
+      },
+      {
+        "key": "resources",
+        "weight": 0.25
+      },
+      {
+        "key": "implementation_complexity",
+        "weight": 0.25
+      }
+    ],
+    "formula": "cost*0.25 + time*0.25 + resources*0.25 + implementation_complexity*0.25",
+    "range": "0-100",
+    "meaning": "Difficulté de mise en œuvre ; un score élevé signifie une correction plus difficile."
+  },
+  "bands": [
+    {
+      "min": 0,
+      "max": 24.99,
+      "label": "faible"
+    },
+    {
+      "min": 25,
+      "max": 49.99,
+      "label": "moderee"
+    },
+    {
+      "min": 50,
+      "max": 74.99,
+      "label": "elevee"
+    },
+    {
+      "min": 75,
+      "max": 100,
+      "label": "critique"
+    }
+  ],
+  "confidence_policy": {
+    "high": "Donnée source vérifiée, période et unité identifiées, calcul reproductible.",
+    "medium": "Donnée extraite automatiquement ou périmètre partiellement documenté.",
+    "low": "Donnée estimée, ambiguë, manquante ou calcul reposant sur une hypothèse."
+  },
+  "warning": "Les scores sont des outils de priorisation explicables, non une probabilité statistique de défaut, une notation bancaire ou réglementaire. Ne pas mélanger le score de faisabilité au score de risque."
+}

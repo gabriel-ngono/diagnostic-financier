@@ -1,0 +1,272 @@
+{
+ "groups": [
+  {
+   "title": "Activité",
+   "fields": [
+    {
+     "key": "revenue",
+     "label": "Chiffre d'affaires (période actuelle)"
+    },
+    {
+     "key": "revenue_previous",
+     "label": "Chiffre d'affaires (période précédente)"
+    },
+    {
+     "key": "gross_profit",
+     "label": "Marge brute"
+    },
+    {
+     "key": "ebitda",
+     "label": "EBITDA / EBE"
+    },
+    {
+     "key": "operating_income",
+     "label": "Résultat d'exploitation"
+    },
+    {
+     "key": "interest_expense",
+     "label": "Charges d'intérêts"
+    },
+    {
+     "key": "net_income",
+     "label": "Résultat net"
+    }
+   ]
+  },
+  {
+   "title": "Ce que l'entreprise possède",
+   "fields": [
+    {
+     "key": "total_assets",
+     "label": "Total actif"
+    },
+    {
+     "key": "average_total_assets",
+     "label": "Actif total moyen (début/fin de période)"
+    },
+    {
+     "key": "fixed_assets",
+     "label": "Emplois stables / immobilisations"
+    },
+    {
+     "key": "current_assets",
+     "label": "Actif circulant"
+    },
+    {
+     "key": "inventory",
+     "label": "Stocks"
+    },
+    {
+     "key": "receivables",
+     "label": "Créances clients"
+    },
+    {
+     "key": "cash",
+     "label": "Trésorerie disponible"
+    }
+   ]
+  },
+  {
+   "title": "Ce qui la finance",
+   "fields": [
+    {
+     "key": "equity",
+     "label": "Capitaux propres"
+    },
+    {
+     "key": "average_equity",
+     "label": "Capitaux propres moyens (début/fin de période)"
+    },
+    {
+     "key": "stable_resources",
+     "label": "Ressources stables"
+    },
+    {
+     "key": "financial_debt",
+     "label": "Dettes financières"
+    },
+    {
+     "key": "short_term_financial_debt",
+     "label": "Dettes financières à court terme"
+    },
+    {
+     "key": "current_liabilities",
+     "label": "Dettes à court terme"
+    },
+    {
+     "key": "payables",
+     "label": "Dettes fournisseurs"
+    }
+   ]
+  }
+ ],
+ "metrics": [
+  {
+   "id": "REV_GROWTH",
+   "label": "Croissance du chiffre d'affaires",
+   "category": "performance_commerciale",
+   "unit": "%",
+   "needs": [
+    "Chiffre d'affaires (période actuelle)",
+    "Chiffre d'affaires (période précédente)"
+   ],
+   "caution": "Comparer des périodes de même durée et de même périmètre."
+  },
+  {
+   "id": "GROSS_MARGIN",
+   "label": "Marge brute",
+   "category": "rentabilite",
+   "unit": "%",
+   "needs": [
+    "Marge brute",
+    "Chiffre d'affaires (période actuelle)"
+   ],
+   "caution": "Définir précisément les coûts inclus dans le coût des ventes."
+  },
+  {
+   "id": "OPERATING_MARGIN",
+   "label": "Marge opérationnelle",
+   "category": "rentabilite",
+   "unit": "%",
+   "needs": [
+    "Résultat d'exploitation",
+    "Chiffre d'affaires (période actuelle)"
+   ],
+   "caution": "Vérifier la définition du résultat opérationnel dans le référentiel utilisé."
+  },
+  {
+   "id": "NET_MARGIN",
+   "label": "Marge nette",
+   "category": "rentabilite",
+   "unit": "%",
+   "needs": [
+    "Résultat net",
+    "Chiffre d'affaires (période actuelle)"
+   ],
+   "caution": "Analyser les éléments financiers, fiscaux et exceptionnels."
+  },
+  {
+   "id": "CURRENT_RATIO",
+   "label": "Liquidité générale",
+   "category": "liquidite",
+   "unit": "x",
+   "needs": [
+    "Actif circulant",
+    "Dettes à court terme"
+   ],
+   "caution": "Les stocks peuvent être peu liquides ou dépréciés."
+  },
+  {
+   "id": "QUICK_RATIO",
+   "label": "Liquidité réduite",
+   "category": "liquidite",
+   "unit": "x",
+   "needs": [
+    "Actif circulant",
+    "Stocks",
+    "Dettes à court terme"
+   ],
+   "caution": "Ne pas remplacer une donnée de stock absente par zéro sans signaler l'hypothèse."
+  },
+  {
+   "id": "CASH_RATIO",
+   "label": "Liquidité immédiate",
+   "category": "tresorerie",
+   "unit": "x",
+   "needs": [
+    "Trésorerie disponible",
+    "Dettes à court terme"
+   ],
+   "caution": "Définir la trésorerie disponible et exclure les fonds bloqués si pertinent."
+  },
+  {
+   "id": "EQUITY_RATIO",
+   "label": "Autonomie financière",
+   "category": "solvabilite",
+   "unit": "%",
+   "needs": [
+    "Capitaux propres",
+    "Total actif"
+   ],
+   "caution": "Capitaux propres négatifs : situation à traiter séparément, ratio non interprétable comme un simple pourcentage."
+  },
+  {
+   "id": "GEARING",
+   "label": "Dette financière / capitaux propres",
+   "category": "endettement",
+   "unit": "x",
+   "needs": [
+    "Dettes financières",
+    "Capitaux propres"
+   ],
+   "caution": "Si les capitaux propres sont nuls ou négatifs, signaler un cas particulier plutôt que conclure avec un ratio standard."
+  },
+  {
+   "id": "ROE",
+   "label": "Rentabilité des capitaux propres (ROE)",
+   "category": "rentabilite",
+   "unit": "%",
+   "needs": [
+    "Résultat net",
+    "Capitaux propres moyens (début/fin de période)"
+   ],
+   "caution": "Privilégier les capitaux propres moyens début/fin de période."
+  },
+  {
+   "id": "ROA",
+   "label": "Rentabilité des actifs (ROA)",
+   "category": "rentabilite",
+   "unit": "%",
+   "needs": [
+    "Résultat net",
+    "Actif total moyen (début/fin de période)"
+   ],
+   "caution": "Privilégier les actifs moyens."
+  },
+  {
+   "id": "INTEREST_COVER",
+   "label": "Couverture des intérêts",
+   "category": "endettement",
+   "unit": "x",
+   "needs": [
+    "Résultat d'exploitation",
+    "Charges d'intérêts"
+   ],
+   "caution": "Un EBIT négatif ou des intérêts nuls exigent un traitement spécifique."
+  },
+  {
+   "id": "NWC",
+   "label": "Fonds de roulement net global (FRNG)",
+   "category": "structure_financiere",
+   "unit": "montant",
+   "needs": [
+    "Ressources stables",
+    "Emplois stables / immobilisations"
+   ],
+   "caution": "Respecter le classement bilan fonctionnel."
+  },
+  {
+   "id": "WCR",
+   "label": "Besoin en fonds de roulement (BFR) simplifié",
+   "category": "cycle_exploitation",
+   "unit": "montant",
+   "needs": [
+    "Stocks",
+    "Créances clients",
+    "Dettes fournisseurs"
+   ],
+   "caution": "Le BFR complet inclut d'autres postes d'exploitation et hors exploitation selon le périmètre."
+  },
+  {
+   "id": "NET_CASH_SIMPLIFIED",
+   "label": "Trésorerie nette simplifiée",
+   "category": "tresorerie",
+   "unit": "montant",
+   "needs": [
+    "Trésorerie disponible",
+    "Dettes financières à court terme"
+   ],
+   "caution": "Ce calcul n'est pas la trésorerie nette comptable complète."
+  }
+ ]
+}

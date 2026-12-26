@@ -1,0 +1,243 @@
+[
+ {
+  "title": "Un total qui ne tombe pas juste",
+  "message": "« Total des charges » affiche 19 000 000, mais les lignes au-dessus font 17 000 000.",
+  "where": "tableau 2",
+  "excerpt": [
+   {
+    "cells": [
+     "Total des ventes",
+     "28 000 000"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Charge",
+     "Montant (FCFA)"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Farine",
+     "9 000 000"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Salaires",
+     "6 000 000"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Électricité",
+     "2 000 000"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Total des charges",
+     "19 000 000"
+    ],
+    "wrong": true
+   }
+  ]
+ },
+ {
+  "title": "Une multiplication fausse",
+  "message": "« Réfrigérateurs » : 2 × 350 000 font 700 000, mais le tableau indique 900 000.",
+  "where": "page 1",
+  "excerpt": [
+   {
+    "cells": [
+     "Article",
+     "Quantité",
+     "Prix unitaire",
+     "Montant (FCFA)"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Tables",
+     "10",
+     "45 000",
+     "450 000"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Chaises",
+     "40",
+     "12 000",
+     "480 000"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Réfrigérateurs",
+     "2",
+     "350 000",
+     "900 000"
+    ],
+    "wrong": true
+   }
+  ]
+ },
+ {
+  "title": "Une part en % qui ne colle pas",
+  "message": "« Banque » est indiqué à 70 %, mais 40 000 000 sur 50 000 000 font 80 %.",
+  "where": "page 1",
+  "excerpt": [
+   {
+    "cells": [
+     "Remorque",
+     "12 000 000"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Assurance",
+     "3 000 000"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "TOTAL",
+     "52 000 000"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Source",
+     "Montant (FCFA)",
+     "Part"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Apport",
+     "10 000 000",
+     "20 %"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Banque",
+     "40 000 000",
+     "70 %"
+    ],
+    "wrong": true
+   }
+  ]
+ },
+ {
+  "title": "Un résultat différent des ventes moins les charges",
+  "message": "« Résultat d'exploitation » vaut 11 000 000, alors que ventes moins charges font 9 000 000.",
+  "where": "ligne 4",
+  "excerpt": [
+   {
+    "cells": [
+     "Poste",
+     "Montant"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Chiffre d'affaires",
+     "24 000 000"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Charges d'exploitation",
+     "15 000 000"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Résultat d'exploitation",
+     "11 000 000"
+    ],
+    "wrong": true
+   }
+  ]
+ },
+ {
+  "title": "Un impôt mal calculé",
+  "message": "« Impôt (30 %) » vaut 1 500 000, alors que 30 % du résultat avant impôt font 1 800 000.",
+  "where": "feuille Sheet, ligne 6",
+  "excerpt": [
+   {
+    "cells": [
+     "Rubrique",
+     "Montant"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Chiffre d'affaires",
+     "30 000 000"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Matériel",
+     "20 000 000"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Amortissement (20 % du matériel)",
+     "2 000 000"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Résultat avant impôt",
+     "6 000 000"
+    ],
+    "wrong": false
+   },
+   {
+    "cells": [
+     "Impôt (30 %)",
+     "1 500 000"
+    ],
+    "wrong": true
+   }
+  ]
+ },
+ {
+  "title": "Un calcul faux dans une phrase",
+  "message": "Le calcul « 50 clients × 10 000 FCFA × 12 » donne 6 000 000, mais le document écrit 8 000 000.",
+  "where": "ligne 2",
+  "excerpt": [
+   {
+    "cells": [
+     "Abonnements : 50 clients × 10 000 FCFA × 12 = 8 000 000 FCFA"
+    ],
+    "wrong": true
+   }
+  ]
+ }
+]
