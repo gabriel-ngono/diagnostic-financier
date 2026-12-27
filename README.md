@@ -50,7 +50,7 @@ python tests/corpus/mesurer.py
 python tests/corpus/mesurer.py attendus2.json
 ```
 
-73 tests automatiques couvrent le moteur et 9 couvrent le site.
+73 tests automatiques couvrent le moteur et 16 couvrent le site.
 
 ## Lancer le projet
 
