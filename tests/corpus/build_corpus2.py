@@ -15,8 +15,8 @@ HERE = Path(__file__).parent
 EXPECTED = {}
 
 
-def expect(name, values, errors):
-    EXPECTED[name] = {"values": values, "errors": errors}
+def expect(name, values, errors, also_read=None):
+    EXPECTED[name] = {"values": values, "errors": errors} | ({"also_read": also_read} if also_read else {})
 
 
 def text(name, content):
@@ -69,7 +69,7 @@ for row in [["Article", "Quantité", "Prix unitaire", "Montant"], ["Ordinateurs"
     second.append(row)
 book.save(HERE / "14_informatique_sans_erreur.xlsx")
 expect("14_informatique_sans_erreur.xlsx",
-       {"revenue": 24e6, "revenue_previous": 18e6, "operating_income": 9e6}, [])
+       {"revenue": 24e6, "revenue_previous": 18e6, "operating_income": 9e6}, [], {"operating_costs": 15e6})
 
 # 15. Maraîchage (CSV à virgules) : marge brute fausse.
 text("15_maraichage.csv", "Poste,Montant\nChiffre d'affaires,6000000\nAchats,2500000\nMarge brute,4000000\n")

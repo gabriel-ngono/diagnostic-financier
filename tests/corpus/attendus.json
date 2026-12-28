@@ -32,7 +32,10 @@
     },
     "errors": [
       "Résultat d'exploitation"
-    ]
+    ],
+    "also_read": {
+      "operating_costs": 15000000.0
+    }
   },
   "5_textile_sans_erreur.docx": {
     "values": {

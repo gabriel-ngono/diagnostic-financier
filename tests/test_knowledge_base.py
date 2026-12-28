@@ -8,7 +8,9 @@ def load(name):
     return json.loads((KB / name).read_text(encoding="utf-8"))
 
 def test_knowledge_base_files_are_valid_json():
-    for path in KB.glob("*.json"):
+    files = sorted(KB.glob("*.json"))
+    assert {"metrics.json", "rules.json", "scoring.json"} <= {p.name for p in files}
+    for path in files:
         json.loads(path.read_text(encoding="utf-8"))
 
 def test_metric_ids_are_unique_and_have_inputs():

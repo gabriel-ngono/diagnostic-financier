@@ -63,3 +63,12 @@ def test_word_report_opens_and_lists_the_corrections():
     doc = Document(io.BytesIO(service.word_report(["plan.pdf"], BALANCE, [finding])))
     body = "\n".join(p.text for p in doc.paragraphs)
     assert "« Total » affiche 3" in body and "1 erreur ou incohérence de calcul repérée" in body and "(s)" not in body
+
+
+def test_impossible_figures_give_a_warning_and_missing_ones_do_not():
+    assert service.diagnose([], BALANCE, [])["warnings"] == []
+    assert service.diagnose([], {**BALANCE, "equity": "900 000"}, [])["warnings"] == []  # aucune dette : égal, donc possible
+    warnings = service.diagnose([], {**BALANCE, "equity": "950 000"}, [])["warnings"]
+    assert len(warnings) == 1 and warnings[0].startswith("Capitaux propres supérieurs au total actif")
+    alone = service.diagnose([], {"equity": "950 000"}, [])
+    assert alone["warnings"] == [] and alone["missing"]

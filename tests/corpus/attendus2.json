@@ -28,7 +28,10 @@
       "revenue_previous": 18000000.0,
       "operating_income": 9000000.0
     },
-    "errors": []
+    "errors": [],
+    "also_read": {
+      "operating_costs": 15000000.0
+    }
   },
   "15_maraichage.csv": {
     "values": {

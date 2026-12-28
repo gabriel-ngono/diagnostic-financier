@@ -15,9 +15,19 @@ def measure(name: str, expected: dict) -> dict:
     values = {r["field"]: r["value"] for r in result["extracted_values"]}
     messages = [f["message"] for f in check_calculations(result["lines"], name)]
     missed_values = {k: (v, values.get(k)) for k, v in expected["values"].items() if values.get(k) != v}
-    missed_errors = [e for e in expected["errors"] if not any(e.lower() in m.lower() for m in messages)]
-    false_alarms = [m for m in messages if not any(e.lower() in m.lower() for e in expected["errors"])]
-    return {"missed_values": missed_values, "missed_errors": missed_errors, "false_alarms": false_alarms}
+    # Une donnée lue en plus compte aussi : soit elle est juste et notée dans « also_read », soit c'est une erreur de lecture.
+    noted = {**expected["values"], **expected.get("also_read", {})}
+    extra_values = {k: v for k, v in values.items() if noted.get(k) != v and k not in missed_values}
+    # Un message ne peut servir qu'à une seule erreur placée : tout message en trop est une fausse alerte.
+    missed_errors, false_alarms = [], list(messages)
+    for error in expected["errors"]:
+        hit = next((m for m in false_alarms if error.lower() in m.lower()), None)
+        if hit is None:
+            missed_errors.append(error)
+        else:
+            false_alarms.remove(hit)
+    return {"missed_values": missed_values, "extra_values": extra_values, "missed_errors": missed_errors,
+            "false_alarms": false_alarms}
 
 
 def load(name: str = "attendus.json") -> dict:

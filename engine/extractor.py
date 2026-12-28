@@ -207,9 +207,11 @@ def _join_wrapped(lines: list[Line]) -> list[Line]:
 def _header_scale(cells: list[str]) -> float | None:
     """Unité annoncée par l'en-tête d'un tableau : « Montant (millions FCFA) », « en milliers d'euros »."""
     line = " ".join(cells)
-    if any(amount(c) is not None for c in cells):
+    # « En millions FCFA | 2025 » : l'année de la colonne n'est pas un montant.
+    if any(amount(c) is not None and not re.fullmatch(r"\s*20\d\d\s*", c) for c in cells) or match_label(cells[0]):
         return None
-    if len(cells) < 2 and not re.search(r"\(\s*(?:montants\s+)?en\s+(?:millions|milliers|k)", line, re.I):
+    if len(cells) < 2 and not re.search(r"\(\s*(?:montants\s+)?en\s+(?:millions|milliers|k)", line, re.I) \
+            and not re.fullmatch(rf"\W*(?:montants?\s+)?(?:exprimés?\s+)?en\s+(?:millions|milliers)(?:\s+(?:de\s+|d['’]))?\s*{CURRENCY}\W*", line, re.I):
         return None
     if re.search(r"\bmillions?\b|\bM\s?(?:FCFA|€)", line):
         return 1e6
@@ -235,6 +237,8 @@ def _table_candidates(lines: list[Line], filename: str) -> tuple[list[dict], lis
         header = [int(y) for c in cells for y in re.findall(r"^\D{0,12}(20\d\d)\D{0,12}$", c.strip())]
         if len(header) >= 2:
             years = header
+            continue
+        if unit and len(cells) > 1:  # l'en-tête lui-même ne contient aucune donnée
             continue
         if len(cells) == 1:  # « Libellé : 12 000 » écrit dans le texte
             parts = re.split(r"\s*[:=]\s+|\s{2,}", cells[0], maxsplit=1)

@@ -15,9 +15,9 @@ HERE = Path(__file__).parent
 EXPECTED = {}
 
 
-def expect(name, values, errors):
+def expect(name, values, errors, also_read=None):
     """values : données à lire ; errors : un extrait du message attendu pour chaque erreur placée."""
-    EXPECTED[name] = {"values": values, "errors": errors}
+    EXPECTED[name] = {"values": values, "errors": errors} | ({"also_read": also_read} if also_read else {})
 
 
 def word(name, blocks):
@@ -92,7 +92,7 @@ expect("3_transport.pdf", {}, ["TOTAL", "Banque", "montant demandé"])
 (HERE / "4_elevage.csv").write_text(
     "Poste;Montant\nChiffre d'affaires;24000000\nCharges d'exploitation;15000000\n"
     "Résultat d'exploitation;11000000\n", encoding="utf-8")
-expect("4_elevage.csv", {"revenue": 24e6, "operating_income": 11e6}, ["Résultat d'exploitation"])
+expect("4_elevage.csv", {"revenue": 24e6, "operating_income": 11e6}, ["Résultat d'exploitation"], {"operating_costs": 15e6})
 
 # 5. Atelier textile en milliers d'euros, avec sous-totaux, sans aucune erreur.
 word("5_textile_sans_erreur.docx", [
